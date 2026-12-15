@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-ekyc
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.ekycshinsu.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-ekyc")
+  (:iri-base "https://itonami.cloud/ns/ekyc-shinsu#")
+
+  (class :ekyc-shinsu/IdentityDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:ekyc-shinsu/DomainGovernedArtifact])
+    (:primary-key :ekyc-shinsu/entityId)
+    (:required [:ekyc-shinsu/entityId :ekyc-shinsu/documentType :ekyc-shinsu/issuingAuthority :ekyc-shinsu/documentNumber :ekyc-shinsu/expiryDate :ekyc-shinsu/isExpired])
+    (:invariant "sessionStatus == 'completed' implies exists linked IdentityDocument")
+    (:meaning "Enforces that a VerificationSession cannot transition to completed without at least one linked IdentityDocument."))
+
+  (class :ekyc-shinsu/VerificationSession
+    (:extends [:kotoba/Resource])
+    (:implements [:ekyc-shinsu/DomainGovernedArtifact])
+    (:primary-key :ekyc-shinsu/entityId)
+    (:required [:ekyc-shinsu/entityId :ekyc-shinsu/sessionStatus :ekyc-shinsu/startedAt :ekyc-shinsu/completedAt :ekyc-shinsu/confidenceScore :ekyc-shinsu/retryCount])
+    (:invariant "ComplianceOutcome.reviewedAt is not null implies linked VerificationSession.sessionStatus in ['completed', 'failed']")
+    (:meaning "Guarantees that a ComplianceOutcome is only created after a VerificationSession reaches a terminal state."))
+
+  (class :ekyc-shinsu/ComplianceOutcome
+    (:extends [:kotoba/Resource])
+    (:implements [:ekyc-shinsu/DomainGovernedArtifact])
+    (:primary-key :ekyc-shinsu/entityId)
+    (:required [:ekyc-shinsu/entityId :ekyc-shinsu/outcomeCode :ekyc-shinsu/regulatoryBasis :ekyc-shinsu/reviewedAt :ekyc-shinsu/requiresEscalation :ekyc-shinsu/processingDurationMs])
+    (:invariant "linked McpEndpoint.isOperational == false implies no new VerificationSession is created for this endpoint")
+    (:meaning "Ensures that no VerificationSession is routed to a non-operational MCP endpoint."))
+
+  (class :ekyc-shinsu/McpEndpoint
+    (:extends [:kotoba/Resource])
+    (:implements [:ekyc-shinsu/DomainGovernedArtifact])
+    (:primary-key :ekyc-shinsu/entityId)
+    (:required [:ekyc-shinsu/entityId :ekyc-shinsu/endpointUri :ekyc-shinsu/protocolVersion :ekyc-shinsu/isOperational :ekyc-shinsu/lastHealthCheck :ekyc-shinsu/requestCount])
+    (:invariant "linked IdentitySubject.isBlacklisted == true implies no new VerificationSession can be initiated")
+    (:meaning "Prevents verification session creation for blacklisted identity subjects."))
+
+  (class :ekyc-shinsu/IdentitySubject
+    (:extends [:kotoba/Resource])
+    (:implements [:ekyc-shinsu/DomainGovernedArtifact])
+    (:primary-key :ekyc-shinsu/entityId)
+    (:required [:ekyc-shinsu/entityId :ekyc-shinsu/subjectName :ekyc-shinsu/nationalityCode :ekyc-shinsu/registrationDate :ekyc-shinsu/isBlacklisted :ekyc-shinsu/totalVerificationAttempts])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The natural person or entity undergoing identity verification."))
+
+  (relation :ekyc-shinsu/subjectDocument
+    (:from :ekyc-shinsu/IdentitySubject)
+    (:to :ekyc-shinsu/IdentityDocument)
+    (:foreign-key :ekyc-shinsu/entityId))
+
+  (relation :ekyc-shinsu/sessionDocument
+    (:from :ekyc-shinsu/VerificationSession)
+    (:to :ekyc-shinsu/IdentityDocument)
+    (:foreign-key :ekyc-shinsu/entityId))
+
+  (relation :ekyc-shinsu/sessionOutcome
+    (:from :ekyc-shinsu/VerificationSession)
+    (:to :ekyc-shinsu/ComplianceOutcome)
+    (:foreign-key :ekyc-shinsu/entityId))
+
+  (relation :ekyc-shinsu/subjectSession
+    (:from :ekyc-shinsu/IdentitySubject)
+    (:to :ekyc-shinsu/VerificationSession)
+    (:foreign-key :ekyc-shinsu/entityId))
+
+  (relation :ekyc-shinsu/endpointSession
+    (:from :ekyc-shinsu/McpEndpoint)
+    (:to :ekyc-shinsu/VerificationSession)
+    (:foreign-key :ekyc-shinsu/entityId))
+
+  (action :ekyc-shinsu/initiate-verification
+    (:target :ekyc-shinsu/VerificationSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new verification session for an identity subject and sets status to initiated."))
+
+  (action :ekyc-shinsu/approve-outcome
+    (:target :ekyc-shinsu/ComplianceOutcome)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance outcome as approved and records the reviewer timestamp."))
+
+  (action :ekyc-shinsu/flag-document-expired
+    (:target :ekyc-shinsu/IdentityDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the isExpired flag to true and logs the expiry detection event."))
+
+  (action :ekyc-shinsu/deactivate-mcp-endpoint
+    (:target :ekyc-shinsu/McpEndpoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isOperational to false, halting all incoming JSON-RPC requests to the endpoint."))
+
+  (action :ekyc-shinsu/blacklist-subject
+    (:target :ekyc-shinsu/IdentitySubject)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isBlacklisted to true and prevents further verification sessions from being created."))
+
+)
