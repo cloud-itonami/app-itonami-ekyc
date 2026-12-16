@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IdentityDocument } from './IdentityDocument.js';
-import type { ComplianceOutcome } from './ComplianceOutcome.js';
 import type { IdentitySubject } from './IdentitySubject.js';
+import type { ComplianceOutcome } from './ComplianceOutcome.js';
 import type { McpEndpoint } from './McpEndpoint.js';
+import type { IdentityDocument } from './IdentityDocument.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +20,7 @@ import type {
 
 export namespace VerificationSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'confidenceScore'
     | 'createdAt'
@@ -27,20 +28,27 @@ export namespace VerificationSession {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'retryCount'
-    | 'sessionStatus'
-    | 'startedAt'
+    | 'initiatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly endpoint: $SingleLinkAccessor<McpEndpoint>;
-    readonly outcome: ComplianceOutcome.ObjectSet;
+    readonly complianceOutcome: ComplianceOutcome.ObjectSet;
+    readonly document: $SingleLinkAccessor<IdentityDocument>;
+    readonly mcpEndpoints: McpEndpoint.ObjectSet;
     readonly subject: $SingleLinkAccessor<IdentitySubject>;
-    readonly verifiedDocuments: IdentityDocument.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,21 +94,27 @@ export namespace VerificationSession {
     /**
      *   property status: active
      *
-     *   display name: 'RetryCount'
+     *   display name: 'InitiatedAt'
      */
-    readonly retryCount: $PropType['integer'] | undefined;
+    readonly initiatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +157,7 @@ export interface VerificationSession extends $ObjectTypeDefinition {
     strictProps: VerificationSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VerificationSession';
-    description: 'A single eKYC verification attempt initiated by a user or system.';
+    description: 'A single identity verification attempt linking a subject and their documents.';
     displayName: 'Verification Session';
     icon: {
       type: 'blueprint';
@@ -152,21 +166,27 @@ export interface VerificationSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      endpoint: $ObjectMetadata.Link<McpEndpoint, false>;
-      outcome: $ObjectMetadata.Link<ComplianceOutcome, true>;
+      complianceOutcome: $ObjectMetadata.Link<ComplianceOutcome, true>;
+      document: $ObjectMetadata.Link<IdentityDocument, false>;
+      mcpEndpoints: $ObjectMetadata.Link<McpEndpoint, true>;
       subject: $ObjectMetadata.Link<IdentitySubject, false>;
-      verifiedDocuments: $ObjectMetadata.Link<IdentityDocument, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,21 +232,27 @@ export interface VerificationSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RetryCount'
+       *   display name: 'InitiatedAt'
        */
-      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      initiatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

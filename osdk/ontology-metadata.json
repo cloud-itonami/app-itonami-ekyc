@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-outcome": {
       "apiName": "approve-outcome",
-      "description": "Marks a compliance outcome as approved and records the reviewer timestamp.",
+      "description": "Approves a pending compliance outcome, recording the approver identifier and decision timestamp.",
       "displayName": "Approve Compliance Outcome",
       "operations": [
         {
@@ -11,12 +11,48 @@
         }
       ],
       "parameters": {
+        "approvedBy": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ApprovedBy",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "decidedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DecidedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "decision": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Decision",
           "required": true,
           "typeClasses": []
         },
@@ -100,31 +136,22 @@
             }
           }
         },
-        "outcomeCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OutcomeCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "processingDurationMs": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ProcessingDurationMs",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "regulatoryBasis": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegulatoryBasis",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "requiresEscalation": {
@@ -136,13 +163,13 @@
           "required": false,
           "typeClasses": []
         },
-        "reviewedAt": {
+        "riskLevel": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReviewedAt",
-          "required": true,
+          "displayName": "RiskLevel",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "blacklist-subject": {
       "apiName": "blacklist-subject",
-      "description": "Sets isBlacklisted to true and prevents further verification sessions from being created.",
+      "description": "Places an identity subject on the blacklist, setting the blacklisted flag and recording the blacklist timestamp.",
       "displayName": "Blacklist Identity Subject",
       "operations": [
         {
@@ -178,12 +205,48 @@
         }
       ],
       "parameters": {
+        "blacklisted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Blacklisted",
+          "required": false,
+          "typeClasses": []
+        },
+        "blacklistedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "BlacklistedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dateOfBirth": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DateOfBirth",
           "required": true,
           "typeClasses": []
         },
@@ -232,6 +295,24 @@
             }
           }
         },
+        "familyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FamilyName",
+          "required": true,
+          "typeClasses": []
+        },
+        "givenName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GivenName",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -267,48 +348,30 @@
             }
           }
         },
-        "isBlacklisted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsBlacklisted",
-          "required": false,
-          "typeClasses": []
-        },
         "nationalityCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "NationalityCode",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "registrationDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegistrationDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "subjectName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubjectName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "totalVerificationAttempts": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalVerificationAttempts",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +399,7 @@
     },
     "deactivate-mcp-endpoint": {
       "apiName": "deactivate-mcp-endpoint",
-      "description": "Sets isOperational to false, halting all incoming JSON-RPC requests to the endpoint.",
+      "description": "Deactivates an MCP endpoint, setting isActive to false and recording the deactivation timestamp.",
       "displayName": "Deactivate MCP Endpoint",
       "operations": [
         {
@@ -345,12 +408,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deactivatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeactivatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -363,12 +444,12 @@
           "required": true,
           "typeClasses": []
         },
-        "endpointUri": {
+        "endpointUrl": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EndpointUri",
+          "displayName": "EndpointUrl",
           "required": true,
           "typeClasses": []
         },
@@ -443,12 +524,12 @@
             }
           }
         },
-        "isOperational": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOperational",
+          "displayName": "IsActive",
           "required": true,
           "typeClasses": []
         },
@@ -461,21 +542,30 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "protocolVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ProtocolVersion",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "requestCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RequestCount",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +593,7 @@
     },
     "flag-document-expired": {
       "apiName": "flag-document-expired",
-      "description": "Sets the isExpired flag to true and logs the expiry detection event.",
+      "description": "Marks an identity document as expired, setting the isExpired flag and recording the flagging timestamp.",
       "displayName": "Flag Document Expired",
       "operations": [
         {
@@ -512,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -593,6 +692,15 @@
           "required": false,
           "typeClasses": []
         },
+        "flaggedExpiredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FlaggedExpiredAt",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -646,6 +754,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -670,7 +796,7 @@
     },
     "initiate-verification": {
       "apiName": "initiate-verification",
-      "description": "Creates a new verification session for an identity subject and sets status to initiated.",
+      "description": "Creates a new verification session for an identity subject, setting status to initiated and recording the initiation timestamp.",
       "displayName": "Initiate Verification",
       "operations": [
         {
@@ -679,6 +805,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -786,30 +921,39 @@
             }
           }
         },
-        "retryCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RetryCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedAt": {
+        "initiatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "InitiatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -838,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ekyc under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ComplianceOutcome": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,11 +1093,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessions",
+          "apiName": "verificationSession",
           "cardinality": "ONE",
-          "displayName": "sessions",
+          "displayName": "verificationSession",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VerificationSession.session-outcome.ComplianceOutcome",
+          "linkTypeRid": "ri.VerificationSession.session-compliance-outcome.ComplianceOutcome",
           "objectTypeApiName": "VerificationSession",
           "status": "ACTIVE"
         }
@@ -970,7 +1106,7 @@
         "aliases": [],
         "apiName": "ComplianceOutcome",
         "datasources": [],
-        "description": "The regulatory determination resulting from a completed verification session.",
+        "description": "The final compliance determination resulting from a verification session.",
         "displayName": "Compliance Outcome",
         "icon": {
           "color": "#2D72D2",
@@ -980,12 +1116,60 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approvedBy": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ApprovedBy",
+            "rid": "ri.ComplianceOutcome.approvedBy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ComplianceOutcome.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ComplianceOutcome.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decidedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DecidedAt",
+            "rid": "ri.ComplianceOutcome.decidedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decision": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Decision",
+            "rid": "ri.ComplianceOutcome.decision",
             "status": {
               "type": "active"
             },
@@ -1040,36 +1224,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outcomeCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OutcomeCode",
-            "rid": "ri.ComplianceOutcome.outcomeCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ComplianceOutcome.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "processingDurationMs": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ProcessingDurationMs",
-            "rid": "ri.ComplianceOutcome.processingDurationMs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "regulatoryBasis": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegulatoryBasis",
-            "rid": "ri.ComplianceOutcome.regulatoryBasis",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ComplianceOutcome.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1088,12 +1260,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewedAt": {
+          "riskLevel": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ReviewedAt",
-            "rid": "ri.ComplianceOutcome.reviewedAt",
+            "displayName": "RiskLevel",
+            "rid": "ri.ComplianceOutcome.riskLevel",
             "status": {
               "type": "active"
             },
@@ -1134,7 +1306,7 @@
     "IdentityDocument": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1147,16 +1319,15 @@
           "cardinality": "ONE",
           "displayName": "subject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IdentitySubject.subject-document.IdentityDocument",
+          "linkTypeRid": "ri.IdentitySubject.subject-documents.IdentityDocument",
           "objectTypeApiName": "IdentitySubject",
           "status": "ACTIVE"
         },
         {
-          "apiName": "session",
-          "cardinality": "ONE",
-          "displayName": "session",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VerificationSession.session-document.IdentityDocument",
+          "apiName": "verificationSessions",
+          "cardinality": "MANY",
+          "displayName": "verificationSessions",
+          "linkTypeRid": "ri.IdentityDocument.document-verification-sessions.VerificationSession",
           "objectTypeApiName": "VerificationSession",
           "status": "ACTIVE"
         }
@@ -1165,7 +1336,7 @@
         "aliases": [],
         "apiName": "IdentityDocument",
         "datasources": [],
-        "description": "A government-issued identity document submitted during eKYC verification.",
+        "description": "A government-issued or personal identity document submitted for verification.",
         "displayName": "Identity Document",
         "icon": {
           "color": "#2D72D2",
@@ -1175,6 +1346,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IdentityDocument.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1259,6 +1442,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "flaggedExpiredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FlaggedExpiredAt",
+            "rid": "ri.IdentityDocument.flaggedExpiredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1289,6 +1484,30 @@
             },
             "displayName": "IssuingAuthority",
             "rid": "ri.IdentityDocument.issuingAuthority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IdentityDocument.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IdentityDocument.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1329,7 +1548,7 @@
     "IdentitySubject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1338,10 +1557,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "submittedDocuments",
+          "apiName": "documents",
           "cardinality": "MANY",
-          "displayName": "submittedDocuments",
-          "linkTypeRid": "ri.IdentitySubject.subject-document.IdentityDocument",
+          "displayName": "documents",
+          "linkTypeRid": "ri.IdentitySubject.subject-documents.IdentityDocument",
           "objectTypeApiName": "IdentityDocument",
           "status": "ACTIVE"
         },
@@ -1349,8 +1568,26 @@
           "apiName": "verificationSessions",
           "cardinality": "MANY",
           "displayName": "verificationSessions",
-          "linkTypeRid": "ri.IdentitySubject.subject-session.VerificationSession",
+          "linkTypeRid": "ri.IdentitySubject.subject-verification-sessions.VerificationSession",
           "objectTypeApiName": "VerificationSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ekyc-identity-verification-to-repository-anchor.IdentitySubject",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ekyc-identity-verification-to-canonical-parent.IdentitySubject",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1358,7 +1595,7 @@
         "aliases": [],
         "apiName": "IdentitySubject",
         "datasources": [],
-        "description": "The natural person or entity undergoing identity verification.",
+        "description": "An individual undergoing electronic KYC identity verification.",
         "displayName": "Identity Subject",
         "icon": {
           "color": "#2D72D2",
@@ -1368,12 +1605,60 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "blacklisted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Blacklisted",
+            "rid": "ri.IdentitySubject.blacklisted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "blacklistedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "BlacklistedAt",
+            "rid": "ri.IdentitySubject.blacklistedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IdentitySubject.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.IdentitySubject.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dateOfBirth": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DateOfBirth",
+            "rid": "ri.IdentitySubject.dateOfBirth",
             "status": {
               "type": "active"
             },
@@ -1416,24 +1701,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "familyName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.IdentitySubject.governanceStatus",
+            "displayName": "FamilyName",
+            "rid": "ri.IdentitySubject.familyName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBlacklisted": {
+          "givenName": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsBlacklisted",
-            "rid": "ri.IdentitySubject.isBlacklisted",
+            "displayName": "GivenName",
+            "rid": "ri.IdentitySubject.givenName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.IdentitySubject.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -1452,36 +1749,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrationDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RegistrationDate",
-            "rid": "ri.IdentitySubject.registrationDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "subjectName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubjectName",
-            "rid": "ri.IdentitySubject.subjectName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IdentitySubject.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalVerificationAttempts": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TotalVerificationAttempts",
-            "rid": "ri.IdentitySubject.totalVerificationAttempts",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IdentitySubject.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1522,7 +1807,7 @@
     "McpEndpoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1531,10 +1816,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "servedSessions",
-          "cardinality": "MANY",
-          "displayName": "servedSessions",
-          "linkTypeRid": "ri.McpEndpoint.endpoint-session.VerificationSession",
+          "apiName": "verificationSession",
+          "cardinality": "ONE",
+          "displayName": "verificationSession",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VerificationSession.session-mcp-endpoints.McpEndpoint",
           "objectTypeApiName": "VerificationSession",
           "status": "ACTIVE"
         }
@@ -1543,7 +1829,7 @@
         "aliases": [],
         "apiName": "McpEndpoint",
         "datasources": [],
-        "description": "A Model Context Protocol endpoint that exposes eKYC capabilities as JSON-RPC services.",
+        "description": "A Model Context Protocol endpoint used for identity verification orchestration.",
         "displayName": "MCP Endpoint",
         "icon": {
           "color": "#2D72D2",
@@ -1553,12 +1839,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.McpEndpoint.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.McpEndpoint.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deactivatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeactivatedAt",
+            "rid": "ri.McpEndpoint.deactivatedAt",
             "status": {
               "type": "active"
             },
@@ -1577,12 +1887,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endpointUri": {
+          "endpointUrl": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EndpointUri",
-            "rid": "ri.McpEndpoint.endpointUri",
+            "displayName": "EndpointUrl",
+            "rid": "ri.McpEndpoint.endpointUrl",
             "status": {
               "type": "active"
             },
@@ -1625,12 +1935,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOperational": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOperational",
-            "rid": "ri.McpEndpoint.isOperational",
+            "displayName": "IsActive",
+            "rid": "ri.McpEndpoint.isActive",
             "status": {
               "type": "active"
             },
@@ -1649,6 +1959,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.McpEndpoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "protocolVersion": {
             "dataType": {
               "type": "string"
@@ -1661,12 +1983,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RequestCount",
-            "rid": "ri.McpEndpoint.requestCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.McpEndpoint.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1707,7 +2029,7 @@
     "VerificationSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1716,37 +2038,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "verifiedDocuments",
-          "cardinality": "MANY",
-          "displayName": "verifiedDocuments",
-          "linkTypeRid": "ri.VerificationSession.session-document.IdentityDocument",
-          "objectTypeApiName": "IdentityDocument",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "outcome",
-          "cardinality": "MANY",
-          "displayName": "outcome",
-          "linkTypeRid": "ri.VerificationSession.session-outcome.ComplianceOutcome",
-          "objectTypeApiName": "ComplianceOutcome",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "subject",
           "cardinality": "ONE",
           "displayName": "subject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IdentitySubject.subject-session.VerificationSession",
+          "linkTypeRid": "ri.IdentitySubject.subject-verification-sessions.VerificationSession",
           "objectTypeApiName": "IdentitySubject",
           "status": "ACTIVE"
         },
         {
-          "apiName": "endpoint",
-          "cardinality": "ONE",
-          "displayName": "endpoint",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.McpEndpoint.endpoint-session.VerificationSession",
+          "apiName": "complianceOutcome",
+          "cardinality": "MANY",
+          "displayName": "complianceOutcome",
+          "linkTypeRid": "ri.VerificationSession.session-compliance-outcome.ComplianceOutcome",
+          "objectTypeApiName": "ComplianceOutcome",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "mcpEndpoints",
+          "cardinality": "MANY",
+          "displayName": "mcpEndpoints",
+          "linkTypeRid": "ri.VerificationSession.session-mcp-endpoints.McpEndpoint",
           "objectTypeApiName": "McpEndpoint",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "document",
+          "cardinality": "ONE",
+          "displayName": "document",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IdentityDocument.document-verification-sessions.VerificationSession",
+          "objectTypeApiName": "IdentityDocument",
           "status": "ACTIVE"
         }
       ],
@@ -1754,7 +2076,7 @@
         "aliases": [],
         "apiName": "VerificationSession",
         "datasources": [],
-        "description": "A single eKYC verification attempt initiated by a user or system.",
+        "description": "A single identity verification attempt linking a subject and their documents.",
         "displayName": "Verification Session",
         "icon": {
           "color": "#2D72D2",
@@ -1764,6 +2086,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VerificationSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1848,36 +2182,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retryCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RetryCount",
-            "rid": "ri.VerificationSession.retryCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionStatus",
-            "rid": "ri.VerificationSession.sessionStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "startedAt": {
+          "initiatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.VerificationSession.startedAt",
+            "displayName": "InitiatedAt",
+            "rid": "ri.VerificationSession.initiatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VerificationSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VerificationSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.VerificationSession.status",
             "status": {
               "type": "active"
             },
@@ -1914,54 +2260,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ekycIdentityVerificationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "ekycIdentityVerificationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ekyc-identity-verification-to-repository-anchor.IdentitySubject",
+          "objectTypeApiName": "IdentitySubject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ekycIdentityVerificationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "ekycIdentityVerificationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ekyc-identity-verification-to-canonical-parent.IdentitySubject",
+          "objectTypeApiName": "IdentitySubject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiEkyc",
-    "description": "Ontology for electronic Know Your Customer identity verification workflows covering identity documents, verification sessions, and compliance outcomes.",
+    "description": "Ontology for electronic Know Your Customer identity verification workflows covering subjects, documents, verification sessions, compliance outcomes, and MCP endpoint governance.",
     "displayName": "eKYC Identity Verification Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ekyc-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

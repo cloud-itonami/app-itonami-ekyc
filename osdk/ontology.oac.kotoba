@@ -2,107 +2,126 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.ekycshinsu.ontology
+(ontology cloud.itonami.ekycidentityverification.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-ekyc")
-  (:iri-base "https://itonami.cloud/ns/ekyc-shinsu#")
+  (:iri-base "https://itonami.cloud/ns/ekyc-identity-verification#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :ekyc-shinsu/IdentityDocument
+  (class :ekyc-identity-verification/IdentitySubject
     (:extends [:kotoba/Resource])
-    (:implements [:ekyc-shinsu/DomainGovernedArtifact])
-    (:primary-key :ekyc-shinsu/entityId)
-    (:required [:ekyc-shinsu/entityId :ekyc-shinsu/documentType :ekyc-shinsu/issuingAuthority :ekyc-shinsu/documentNumber :ekyc-shinsu/expiryDate :ekyc-shinsu/isExpired])
-    (:invariant "sessionStatus == 'completed' implies exists linked IdentityDocument")
-    (:meaning "Enforces that a VerificationSession cannot transition to completed without at least one linked IdentityDocument."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ekyc-identity-verification/entityId)
+    (:required [:ekyc-identity-verification/entityId :ekyc-identity-verification/givenName :ekyc-identity-verification/familyName :ekyc-identity-verification/dateOfBirth :ekyc-identity-verification/nationalityCode :ekyc-identity-verification/blacklisted :ekyc-identity-verification/blacklistedAt])
+    (:invariant "blacklisted == false OR no new VerificationSession initiated after blacklistedAt")
+    (:meaning "Enforces that a blacklisted subject cannot have new verification sessions initiated."))
 
-  (class :ekyc-shinsu/VerificationSession
+  (class :ekyc-identity-verification/IdentityDocument
     (:extends [:kotoba/Resource])
-    (:implements [:ekyc-shinsu/DomainGovernedArtifact])
-    (:primary-key :ekyc-shinsu/entityId)
-    (:required [:ekyc-shinsu/entityId :ekyc-shinsu/sessionStatus :ekyc-shinsu/startedAt :ekyc-shinsu/completedAt :ekyc-shinsu/confidenceScore :ekyc-shinsu/retryCount])
-    (:invariant "ComplianceOutcome.reviewedAt is not null implies linked VerificationSession.sessionStatus in ['completed', 'failed']")
-    (:meaning "Guarantees that a ComplianceOutcome is only created after a VerificationSession reaches a terminal state."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ekyc-identity-verification/entityId)
+    (:required [:ekyc-identity-verification/entityId :ekyc-identity-verification/documentType :ekyc-identity-verification/issuingAuthority :ekyc-identity-verification/documentNumber :ekyc-identity-verification/expiryDate :ekyc-identity-verification/isExpired :ekyc-identity-verification/flaggedExpiredAt])
+    (:invariant "isExpired == true OR document.expiryDate > session.initiatedAt")
+    (:meaning "Ensures expired documents are excluded from active verification sessions."))
 
-  (class :ekyc-shinsu/ComplianceOutcome
+  (class :ekyc-identity-verification/VerificationSession
     (:extends [:kotoba/Resource])
-    (:implements [:ekyc-shinsu/DomainGovernedArtifact])
-    (:primary-key :ekyc-shinsu/entityId)
-    (:required [:ekyc-shinsu/entityId :ekyc-shinsu/outcomeCode :ekyc-shinsu/regulatoryBasis :ekyc-shinsu/reviewedAt :ekyc-shinsu/requiresEscalation :ekyc-shinsu/processingDurationMs])
-    (:invariant "linked McpEndpoint.isOperational == false implies no new VerificationSession is created for this endpoint")
-    (:meaning "Ensures that no VerificationSession is routed to a non-operational MCP endpoint."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ekyc-identity-verification/entityId)
+    (:required [:ekyc-identity-verification/entityId :ekyc-identity-verification/status :ekyc-identity-verification/initiatedAt :ekyc-identity-verification/completedAt :ekyc-identity-verification/confidenceScore])
+    (:invariant "decision == 'pending' OR approvedBy == null")
+    (:meaning "Guarantees that only pending outcomes can be approved and approval is idempotent."))
 
-  (class :ekyc-shinsu/McpEndpoint
+  (class :ekyc-identity-verification/ComplianceOutcome
     (:extends [:kotoba/Resource])
-    (:implements [:ekyc-shinsu/DomainGovernedArtifact])
-    (:primary-key :ekyc-shinsu/entityId)
-    (:required [:ekyc-shinsu/entityId :ekyc-shinsu/endpointUri :ekyc-shinsu/protocolVersion :ekyc-shinsu/isOperational :ekyc-shinsu/lastHealthCheck :ekyc-shinsu/requestCount])
-    (:invariant "linked IdentitySubject.isBlacklisted == true implies no new VerificationSession can be initiated")
-    (:meaning "Prevents verification session creation for blacklisted identity subjects."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ekyc-identity-verification/entityId)
+    (:required [:ekyc-identity-verification/entityId :ekyc-identity-verification/decision :ekyc-identity-verification/decidedAt :ekyc-identity-verification/approvedBy :ekyc-identity-verification/riskLevel :ekyc-identity-verification/requiresEscalation])
+    (:invariant "isActive == true OR session.mcpEndpoints does not include endpoint")
+    (:meaning "Prevents verification sessions from routing through deactivated MCP endpoints."))
 
-  (class :ekyc-shinsu/IdentitySubject
+  (class :ekyc-identity-verification/McpEndpoint
     (:extends [:kotoba/Resource])
-    (:implements [:ekyc-shinsu/DomainGovernedArtifact])
-    (:primary-key :ekyc-shinsu/entityId)
-    (:required [:ekyc-shinsu/entityId :ekyc-shinsu/subjectName :ekyc-shinsu/nationalityCode :ekyc-shinsu/registrationDate :ekyc-shinsu/isBlacklisted :ekyc-shinsu/totalVerificationAttempts])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The natural person or entity undergoing identity verification."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ekyc-identity-verification/entityId)
+    (:required [:ekyc-identity-verification/entityId :ekyc-identity-verification/endpointUrl :ekyc-identity-verification/isActive :ekyc-identity-verification/deactivatedAt :ekyc-identity-verification/protocolVersion :ekyc-identity-verification/lastHealthCheck])
+    (:invariant "executionMode == 'VALIDATE_ONLY' OR validationDigest matches session integrity hash")
+    (:meaning "Binds the validation digest to the execution mode to prevent unauthorized mode escalation."))
 
-  (relation :ekyc-shinsu/subjectDocument
-    (:from :ekyc-shinsu/IdentitySubject)
-    (:to :ekyc-shinsu/IdentityDocument)
-    (:foreign-key :ekyc-shinsu/entityId))
+  (relation :ekyc-identity-verification/subjectDocuments
+    (:from :ekyc-identity-verification/IdentitySubject)
+    (:to :ekyc-identity-verification/IdentityDocument)
+    (:foreign-key :ekyc-identity-verification/entityId))
 
-  (relation :ekyc-shinsu/sessionDocument
-    (:from :ekyc-shinsu/VerificationSession)
-    (:to :ekyc-shinsu/IdentityDocument)
-    (:foreign-key :ekyc-shinsu/entityId))
+  (relation :ekyc-identity-verification/subjectVerificationSessions
+    (:from :ekyc-identity-verification/IdentitySubject)
+    (:to :ekyc-identity-verification/VerificationSession)
+    (:foreign-key :ekyc-identity-verification/entityId))
 
-  (relation :ekyc-shinsu/sessionOutcome
-    (:from :ekyc-shinsu/VerificationSession)
-    (:to :ekyc-shinsu/ComplianceOutcome)
-    (:foreign-key :ekyc-shinsu/entityId))
+  (relation :ekyc-identity-verification/sessionComplianceOutcome
+    (:from :ekyc-identity-verification/VerificationSession)
+    (:to :ekyc-identity-verification/ComplianceOutcome)
+    (:foreign-key :ekyc-identity-verification/entityId))
 
-  (relation :ekyc-shinsu/subjectSession
-    (:from :ekyc-shinsu/IdentitySubject)
-    (:to :ekyc-shinsu/VerificationSession)
-    (:foreign-key :ekyc-shinsu/entityId))
+  (relation :ekyc-identity-verification/sessionMcpEndpoints
+    (:from :ekyc-identity-verification/VerificationSession)
+    (:to :ekyc-identity-verification/McpEndpoint)
+    (:foreign-key :ekyc-identity-verification/entityId))
 
-  (relation :ekyc-shinsu/endpointSession
-    (:from :ekyc-shinsu/McpEndpoint)
-    (:to :ekyc-shinsu/VerificationSession)
-    (:foreign-key :ekyc-shinsu/entityId))
+  (relation :ekyc-identity-verification/documentVerificationSessions
+    (:from :ekyc-identity-verification/IdentityDocument)
+    (:to :ekyc-identity-verification/VerificationSession)
+    (:foreign-key :ekyc-identity-verification/entityId))
 
-  (action :ekyc-shinsu/initiate-verification
-    (:target :ekyc-shinsu/VerificationSession)
+  (cross-relation :ekyc-identity-verification/ekycIdentityVerificationToRepositoryAnchor
+    (:from :ekyc-identity-verification/IdentitySubject)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :ekyc-identity-verification/repositoryAnchorId))
+
+  (cross-relation :ekyc-identity-verification/ekycIdentityVerificationToCanonicalParent
+    (:from :ekyc-identity-verification/IdentitySubject)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :ekyc-identity-verification/canonicalTargetId))
+
+  (action :ekyc-identity-verification/initiate-verification
+    (:target :ekyc-identity-verification/VerificationSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new verification session for an identity subject and sets status to initiated."))
+    (:meaning "Creates a new verification session for an identity subject, setting status to initiated and recording the initiation timestamp."))
 
-  (action :ekyc-shinsu/approve-outcome
-    (:target :ekyc-shinsu/ComplianceOutcome)
+  (action :ekyc-identity-verification/approve-outcome
+    (:target :ekyc-identity-verification/ComplianceOutcome)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a compliance outcome as approved and records the reviewer timestamp."))
+    (:meaning "Approves a pending compliance outcome, recording the approver identifier and decision timestamp."))
 
-  (action :ekyc-shinsu/flag-document-expired
-    (:target :ekyc-shinsu/IdentityDocument)
+  (action :ekyc-identity-verification/blacklist-subject
+    (:target :ekyc-identity-verification/IdentitySubject)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets the isExpired flag to true and logs the expiry detection event."))
+    (:meaning "Places an identity subject on the blacklist, setting the blacklisted flag and recording the blacklist timestamp."))
 
-  (action :ekyc-shinsu/deactivate-mcp-endpoint
-    (:target :ekyc-shinsu/McpEndpoint)
+  (action :ekyc-identity-verification/flag-document-expired
+    (:target :ekyc-identity-verification/IdentityDocument)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isOperational to false, halting all incoming JSON-RPC requests to the endpoint."))
+    (:meaning "Marks an identity document as expired, setting the isExpired flag and recording the flagging timestamp."))
 
-  (action :ekyc-shinsu/blacklist-subject
-    (:target :ekyc-shinsu/IdentitySubject)
+  (action :ekyc-identity-verification/deactivate-mcp-endpoint
+    (:target :ekyc-identity-verification/McpEndpoint)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isBlacklisted to true and prevents further verification sessions from being created."))
+    (:meaning "Deactivates an MCP endpoint, setting isActive to false and recording the deactivation timestamp."))
 
 )

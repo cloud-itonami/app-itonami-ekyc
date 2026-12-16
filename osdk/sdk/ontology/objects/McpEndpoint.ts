@@ -17,24 +17,33 @@ import type {
 
 export namespace McpEndpoint {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deactivatedAt'
     | 'egressPermitted'
-    | 'endpointUri'
+    | 'endpointUrl'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
+    | 'isActive'
     | 'lastHealthCheck'
+    | 'ontologyVerificationState'
     | 'protocolVersion'
-    | 'requestCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly servedSessions: VerificationSession.ObjectSet;
+    readonly verificationSession: $SingleLinkAccessor<VerificationSession>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +53,21 @@ export namespace McpEndpoint {
     /**
      *   property status: active
      *
+     *   display name: 'DeactivatedAt'
+     */
+    readonly deactivatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EndpointUri'
+     *   display name: 'EndpointUrl'
      */
-    readonly endpointUri: $PropType['string'] | undefined;
+    readonly endpointUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +89,9 @@ export namespace McpEndpoint {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'IsActive'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +101,21 @@ export namespace McpEndpoint {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProtocolVersion'
      */
     readonly protocolVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface McpEndpoint extends $ObjectTypeDefinition {
     strictProps: McpEndpoint.StrictProps;
     requiredProps: 'entityId';
     apiName: 'McpEndpoint';
-    description: 'A Model Context Protocol endpoint that exposes eKYC capabilities as JSON-RPC services.';
+    description: 'A Model Context Protocol endpoint used for identity verification orchestration.';
     displayName: 'MCP Endpoint';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface McpEndpoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servedSessions: $ObjectMetadata.Link<VerificationSession, true>;
+      verificationSession: $ObjectMetadata.Link<VerificationSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +194,21 @@ export interface McpEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DeactivatedAt'
+       */
+      deactivatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndpointUri'
+       *   display name: 'EndpointUrl'
        */
-      endpointUri: $PropertyDef<'string', 'nullable', 'single'>;
+      endpointUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +230,9 @@ export interface McpEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'IsActive'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +242,21 @@ export interface McpEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProtocolVersion'
        */
       protocolVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IdentityDocument } from './IdentityDocument.js';
 import type { VerificationSession } from './VerificationSession.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +20,27 @@ import type {
 
 export namespace IdentitySubject {
   export type PropertyKeys =
+    | 'blacklisted'
+    | 'blacklistedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dateOfBirth'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'familyName'
+    | 'givenName'
     | 'governanceStatus'
-    | 'isBlacklisted'
     | 'nationalityCode'
-    | 'registrationDate'
-    | 'subjectName'
-    | 'totalVerificationAttempts'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly submittedDocuments: IdentityDocument.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly documents: IdentityDocument.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly verificationSessions: VerificationSession.ObjectSet;
   }
 
@@ -40,9 +48,33 @@ export namespace IdentitySubject {
     /**
      *   property status: active
      *
+     *   display name: 'Blacklisted'
+     */
+    readonly blacklisted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BlacklistedAt'
+     */
+    readonly blacklistedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DateOfBirth'
+     */
+    readonly dateOfBirth: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -64,15 +96,21 @@ export namespace IdentitySubject {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceStatus'
+     *   display name: 'FamilyName'
      */
-    readonly governanceStatus: $PropType['string'] | undefined;
+    readonly familyName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsBlacklisted'
+     *   display name: 'GivenName'
      */
-    readonly isBlacklisted: $PropType['boolean'] | undefined;
+    readonly givenName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +120,15 @@ export namespace IdentitySubject {
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubjectName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly subjectName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalVerificationAttempts'
-     */
-    readonly totalVerificationAttempts: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +171,7 @@ export interface IdentitySubject extends $ObjectTypeDefinition {
     strictProps: IdentitySubject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IdentitySubject';
-    description: 'The natural person or entity undergoing identity verification.';
+    description: 'An individual undergoing electronic KYC identity verification.';
     displayName: 'Identity Subject';
     icon: {
       type: 'blueprint';
@@ -148,13 +180,15 @@ export interface IdentitySubject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      submittedDocuments: $ObjectMetadata.Link<IdentityDocument, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      documents: $ObjectMetadata.Link<IdentityDocument, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       verificationSessions: $ObjectMetadata.Link<VerificationSession, true>;
     };
     pluralDisplayName: '';
@@ -164,9 +198,33 @@ export interface IdentitySubject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Blacklisted'
+       */
+      blacklisted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BlacklistedAt'
+       */
+      blacklistedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DateOfBirth'
+       */
+      dateOfBirth: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,15 +246,21 @@ export interface IdentitySubject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceStatus'
+       *   display name: 'FamilyName'
        */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      familyName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsBlacklisted'
+       *   display name: 'GivenName'
        */
-      isBlacklisted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      givenName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +270,15 @@ export interface IdentitySubject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubjectName'
+       *   display name: 'RepositoryAnchorId'
        */
-      subjectName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalVerificationAttempts'
-       */
-      totalVerificationAttempts: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

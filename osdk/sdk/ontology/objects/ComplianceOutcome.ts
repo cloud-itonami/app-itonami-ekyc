@@ -17,30 +17,57 @@ import type {
 
 export namespace ComplianceOutcome {
   export type PropertyKeys =
+    | 'approvedBy'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'decidedAt'
+    | 'decision'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'outcomeCode'
-    | 'processingDurationMs'
-    | 'regulatoryBasis'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'requiresEscalation'
-    | 'reviewedAt'
+    | 'riskLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sessions: $SingleLinkAccessor<VerificationSession>;
+    readonly verificationSession: $SingleLinkAccessor<VerificationSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ApprovedBy'
+     */
+    readonly approvedBy: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DecidedAt'
+     */
+    readonly decidedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Decision'
+     */
+    readonly decision: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +95,15 @@ export namespace ComplianceOutcome {
     /**
      *   property status: active
      *
-     *   display name: 'OutcomeCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outcomeCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessingDurationMs'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly processingDurationMs: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RegulatoryBasis'
-     */
-    readonly regulatoryBasis: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +113,9 @@ export namespace ComplianceOutcome {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedAt'
+     *   display name: 'RiskLevel'
      */
-    readonly reviewedAt: $PropType['timestamp'] | undefined;
+    readonly riskLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ComplianceOutcome extends $ObjectTypeDefinition {
     strictProps: ComplianceOutcome.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ComplianceOutcome';
-    description: 'The regulatory determination resulting from a completed verification session.';
+    description: 'The final compliance determination resulting from a verification session.';
     displayName: 'Compliance Outcome';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface ComplianceOutcome extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sessions: $ObjectMetadata.Link<VerificationSession, false>;
+      verificationSession: $ObjectMetadata.Link<VerificationSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,33 @@ export interface ComplianceOutcome extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ApprovedBy'
+       */
+      approvedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DecidedAt'
+       */
+      decidedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Decision'
+       */
+      decision: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +236,15 @@ export interface ComplianceOutcome extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OutcomeCode'
+       *   display name: 'OntologyVerificationState'
        */
-      outcomeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessingDurationMs'
+       *   display name: 'RepositoryAnchorId'
        */
-      processingDurationMs: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RegulatoryBasis'
-       */
-      regulatoryBasis: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +254,9 @@ export interface ComplianceOutcome extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedAt'
+       *   display name: 'RiskLevel'
        */
-      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

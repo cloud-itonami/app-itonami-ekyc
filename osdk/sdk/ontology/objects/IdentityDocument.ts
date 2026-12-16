@@ -18,6 +18,7 @@ import type {
 
 export namespace IdentityDocument {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'documentNumber'
     | 'documentType'
@@ -25,18 +26,27 @@ export namespace IdentityDocument {
     | 'entityId'
     | 'executionMode'
     | 'expiryDate'
+    | 'flaggedExpiredAt'
     | 'governanceStatus'
     | 'isExpired'
     | 'issuingAuthority'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly session: $SingleLinkAccessor<VerificationSession>;
     readonly subject: $SingleLinkAccessor<IdentitySubject>;
+    readonly verificationSessions: VerificationSession.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,6 +92,12 @@ export namespace IdentityDocument {
     /**
      *   property status: active
      *
+     *   display name: 'FlaggedExpiredAt'
+     */
+    readonly flaggedExpiredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -97,6 +113,18 @@ export namespace IdentityDocument {
      *   display name: 'IssuingAuthority'
      */
     readonly issuingAuthority: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface IdentityDocument extends $ObjectTypeDefinition {
     strictProps: IdentityDocument.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IdentityDocument';
-    description: 'A government-issued identity document submitted during eKYC verification.';
+    description: 'A government-issued or personal identity document submitted for verification.';
     displayName: 'Identity Document';
     icon: {
       type: 'blueprint';
@@ -148,19 +176,25 @@ export interface IdentityDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      session: $ObjectMetadata.Link<VerificationSession, false>;
       subject: $ObjectMetadata.Link<IdentitySubject, false>;
+      verificationSessions: $ObjectMetadata.Link<VerificationSession, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,6 +240,12 @@ export interface IdentityDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FlaggedExpiredAt'
+       */
+      flaggedExpiredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -221,6 +261,18 @@ export interface IdentityDocument extends $ObjectTypeDefinition {
        *   display name: 'IssuingAuthority'
        */
       issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,129 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-ekyc under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
+
+export const objIdentitySubject = defineObject({
+  apiName: "IdentitySubject",
+  displayName: "Identity Subject",
+  pluralDisplayName: "Identity Subjects",
+  description: "An individual undergoing electronic KYC identity verification.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    givenName: str(),
+    familyName: str(),
+    dateOfBirth: ts(),
+    nationalityCode: str(),
+    blacklisted: bool(),
+    blacklistedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
 export const objIdentityDocument = defineObject({
   apiName: "IdentityDocument",
   displayName: "Identity Document",
   pluralDisplayName: "Identity Documents",
-  description: "A government-issued identity document submitted during eKYC verification.",
+  description: "A government-issued or personal identity document submitted for verification.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -95,10 +167,14 @@ export const objIdentityDocument = defineObject({
     documentNumber: str(),
     expiryDate: ts(),
     isExpired: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    flaggedExpiredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +184,23 @@ export const objVerificationSession = defineObject({
   apiName: "VerificationSession",
   displayName: "Verification Session",
   pluralDisplayName: "Verification Sessions",
-  description: "A single eKYC verification attempt initiated by a user or system.",
+  description: "A single identity verification attempt linking a subject and their documents.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sessionStatus: str(),
-    startedAt: ts(),
+    status: str(),
+    initiatedAt: ts(),
     completedAt: ts(),
     confidenceScore: dbl(),
-    retryCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +210,24 @@ export const objComplianceOutcome = defineObject({
   apiName: "ComplianceOutcome",
   displayName: "Compliance Outcome",
   pluralDisplayName: "Compliance Outcomes",
-  description: "The regulatory determination resulting from a completed verification session.",
+  description: "The final compliance determination resulting from a verification session.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    outcomeCode: str(),
-    regulatoryBasis: str(),
-    reviewedAt: ts(),
+    decision: str(),
+    decidedAt: ts(),
+    approvedBy: str(),
+    riskLevel: str(),
     requiresEscalation: bool(),
-    processingDurationMs: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,58 +237,37 @@ export const objMcpEndpoint = defineObject({
   apiName: "McpEndpoint",
   displayName: "MCP Endpoint",
   pluralDisplayName: "MCP Endpoints",
-  description: "A Model Context Protocol endpoint that exposes eKYC capabilities as JSON-RPC services.",
+  description: "A Model Context Protocol endpoint used for identity verification orchestration.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    endpointUri: str(),
+    endpointUrl: str(),
+    isActive: bool(),
+    deactivatedAt: ts(),
     protocolVersion: str(),
-    isOperational: bool(),
     lastHealthCheck: ts(),
-    requestCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objIdentitySubject = defineObject({
-  apiName: "IdentitySubject",
-  displayName: "Identity Subject",
-  pluralDisplayName: "Identity Subjects",
-  description: "The natural person or entity undergoing identity verification.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    subjectName: str(),
-    nationalityCode: str(),
-    registrationDate: ts(),
-    isBlacklisted: bool(),
-    totalVerificationAttempts: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkSubjectDocument = defineLink({
-  apiName: "subjectDocument",
+export const linkSubjectDocuments = defineLink({
+  apiName: "subjectDocuments",
   one: {
     object: objIdentitySubject,
     metadata: {
-      apiName: "submittedDocuments",
-      displayName: "submittedDocuments",
-      pluralDisplayName: "submittedDocuments",
+      apiName: "documents",
+      displayName: "documents",
+      pluralDisplayName: "documents",
       visibility: "NORMAL",
     },
   },
@@ -223,54 +283,8 @@ export const linkSubjectDocument = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionDocument = defineLink({
-  apiName: "sessionDocument",
-  one: {
-    object: objVerificationSession,
-    metadata: {
-      apiName: "verifiedDocuments",
-      displayName: "verifiedDocuments",
-      pluralDisplayName: "verifiedDocuments",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objIdentityDocument,
-    metadata: {
-      apiName: "session",
-      displayName: "session",
-      pluralDisplayName: "session",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSessionOutcome = defineLink({
-  apiName: "sessionOutcome",
-  one: {
-    object: objVerificationSession,
-    metadata: {
-      apiName: "outcome",
-      displayName: "outcome",
-      pluralDisplayName: "outcome",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objComplianceOutcome,
-    metadata: {
-      apiName: "sessions",
-      displayName: "sessions",
-      pluralDisplayName: "sessions",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSubjectSession = defineLink({
-  apiName: "subjectSession",
+export const linkSubjectVerificationSessions = defineLink({
+  apiName: "subjectVerificationSessions",
   one: {
     object: objIdentitySubject,
     metadata: {
@@ -292,39 +306,131 @@ export const linkSubjectSession = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkEndpointSession = defineLink({
-  apiName: "endpointSession",
+export const linkSessionComplianceOutcome = defineLink({
+  apiName: "sessionComplianceOutcome",
   one: {
-    object: objMcpEndpoint,
+    object: objVerificationSession,
     metadata: {
-      apiName: "servedSessions",
-      displayName: "servedSessions",
-      pluralDisplayName: "servedSessions",
+      apiName: "complianceOutcome",
+      displayName: "complianceOutcome",
+      pluralDisplayName: "complianceOutcome",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objVerificationSession,
+    object: objComplianceOutcome,
     metadata: {
-      apiName: "endpoint",
-      displayName: "endpoint",
-      pluralDisplayName: "endpoint",
+      apiName: "verificationSession",
+      displayName: "verificationSession",
+      pluralDisplayName: "verificationSession",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkSessionMcpEndpoints = defineLink({
+  apiName: "sessionMcpEndpoints",
+  one: {
+    object: objVerificationSession,
+    metadata: {
+      apiName: "mcpEndpoints",
+      displayName: "mcpEndpoints",
+      pluralDisplayName: "mcpEndpoints",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMcpEndpoint,
+    metadata: {
+      apiName: "verificationSession",
+      displayName: "verificationSession",
+      pluralDisplayName: "verificationSession",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkDocumentVerificationSessions = defineLink({
+  apiName: "documentVerificationSessions",
+  one: {
+    object: objIdentityDocument,
+    metadata: {
+      apiName: "verificationSessions",
+      displayName: "verificationSessions",
+      pluralDisplayName: "verificationSessions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVerificationSession,
+    metadata: {
+      apiName: "document",
+      displayName: "document",
+      pluralDisplayName: "document",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "ekycIdentityVerificationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "ekycIdentityVerificationGovernedRecords",
+      displayName: "ekycIdentityVerificationGovernedRecords",
+      pluralDisplayName: "ekycIdentityVerificationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIdentitySubject,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "ekycIdentityVerificationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "ekycIdentityVerificationDomainItems",
+      displayName: "ekycIdentityVerificationDomainItems",
+      pluralDisplayName: "ekycIdentityVerificationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIdentitySubject,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionInitiateVerification = defineCreateObjectAction({
   objectType: objVerificationSession,
   apiName: "initiate-verification",
   displayName: "Initiate Verification",
-  description: "Creates a new verification session for an identity subject and sets status to initiated.",
+  description: "Creates a new verification session for an identity subject, setting status to initiated and recording the initiation timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sessionStatus: reqStr(),
-    startedAt: reqTs(),
+    status: reqStr(),
+    initiatedAt: reqTs(),
     completedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -338,13 +444,32 @@ export const actionApproveOutcome = defineCreateObjectAction({
   objectType: objComplianceOutcome,
   apiName: "approve-outcome",
   displayName: "Approve Compliance Outcome",
-  description: "Marks a compliance outcome as approved and records the reviewer timestamp.",
+  description: "Approves a pending compliance outcome, recording the approver identifier and decision timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    outcomeCode: reqStr(),
-    regulatoryBasis: reqStr(),
-    reviewedAt: reqTs(),
+    decision: reqStr(),
+    decidedAt: reqTs(),
+    approvedBy: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionBlacklistSubject = defineCreateObjectAction({
+  objectType: objIdentitySubject,
+  apiName: "blacklist-subject",
+  displayName: "Blacklist Identity Subject",
+  description: "Places an identity subject on the blacklist, setting the blacklisted flag and recording the blacklist timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    givenName: reqStr(),
+    familyName: reqStr(),
+    dateOfBirth: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -357,7 +482,7 @@ export const actionFlagDocumentExpired = defineCreateObjectAction({
   objectType: objIdentityDocument,
   apiName: "flag-document-expired",
   displayName: "Flag Document Expired",
-  description: "Sets the isExpired flag to true and logs the expiry detection event.",
+  description: "Marks an identity document as expired, setting the isExpired flag and recording the flagging timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -376,32 +501,13 @@ export const actionDeactivateMcpEndpoint = defineCreateObjectAction({
   objectType: objMcpEndpoint,
   apiName: "deactivate-mcp-endpoint",
   displayName: "Deactivate MCP Endpoint",
-  description: "Sets isOperational to false, halting all incoming JSON-RPC requests to the endpoint.",
+  description: "Deactivates an MCP endpoint, setting isActive to false and recording the deactivation timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    endpointUri: reqStr(),
-    protocolVersion: reqStr(),
-    isOperational: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionBlacklistSubject = defineCreateObjectAction({
-  objectType: objIdentitySubject,
-  apiName: "blacklist-subject",
-  displayName: "Blacklist Identity Subject",
-  description: "Sets isBlacklisted to true and prevents further verification sessions from being created.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    subjectName: reqStr(),
-    nationalityCode: reqStr(),
-    registrationDate: reqTs(),
+    endpointUrl: reqStr(),
+    isActive: reqBool(),
+    deactivatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
