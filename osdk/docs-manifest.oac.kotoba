@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-ekyc
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.ekycidentityverification.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-ekyc")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "IMPLEMENTATION_STATUS.md")
+    (:md/role :doc)
+    (:md/bytes 11019)
+    (:md/sha256 "7712a12e91396e9c73a34e764ffc1c731c47f8ff981c0b4cd251a7d061113f89"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 12288)
+    (:md/sha256 "dba9b4e7cdea24f1a5a875761fd84ee5987660f2545af1f0f2cf80c5ebf2a0a5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 141)
+    (:md/sha256 "132757eedb5aebe440f8a6ac03dda880f6edd7e3a5369600f0c04e9f8ff2133d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "appview/ekyc-mcp-component/README.md")
+    (:md/role :readme)
+    (:md/bytes 579)
+    (:md/sha256 "2c29580af478d2699cce33c4c0e424e06707a52bcb0517cae0f7df9bddba04ea"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/adr/0001-implementation-status-was-never-true-of-this-tree.md")
+    (:md/role :adr)
+    (:md/bytes 5382)
+    (:md/sha256 "7178ade03b10e0f05642f4aa4e383c4396adaa3ec51699d781973996545d640e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 5485)
+    (:md/sha256 "8bef5a210022d4cbc35126555fecb49d19ccde72a013a76cefd8dc787b0c5c0b"))
+
+)

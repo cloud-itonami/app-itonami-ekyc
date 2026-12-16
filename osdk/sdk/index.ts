@@ -12,9 +12,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ComplianceOutcome,
+  RepositoryAnchor,
   IdentityDocument,
   IdentitySubject,
   McpEndpoint,
+  SekaiShushuDomain,
   VerificationSession,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

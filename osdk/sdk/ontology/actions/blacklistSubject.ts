@@ -11,8 +11,32 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace blacklistSubject {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    blacklisted: {
+      displayName: 'Blacklisted';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    blacklistedAt: {
+      displayName: 'BlacklistedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    dateOfBirth: {
+      displayName: 'DateOfBirth';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -35,41 +59,41 @@ export namespace blacklistSubject {
       nullable: false;
       type: 'string';
     };
+    familyName: {
+      displayName: 'FamilyName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    givenName: {
+      displayName: 'GivenName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isBlacklisted: {
-      displayName: 'IsBlacklisted';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     nationalityCode: {
       displayName: 'NationalityCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    registrationDate: {
-      displayName: 'RegistrationDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    subjectName: {
-      displayName: 'SubjectName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    totalVerificationAttempts: {
-      displayName: 'TotalVerificationAttempts';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +110,18 @@ export namespace blacklistSubject {
   };
 
   /**
-   * Sets isBlacklisted to true and prevents further verification sessions from being created.
+   * Places an identity subject on the blacklist, setting the blacklisted flag and recording the blacklist timestamp.
    */
   export interface Params {
+    readonly blacklisted?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly blacklistedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dateOfBirth: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,17 +129,17 @@ export namespace blacklistSubject {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly familyName: ActionParam.PrimitiveType<'string'>;
+
+    readonly givenName: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBlacklisted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly nationalityCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly nationalityCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registrationDate: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly subjectName: ActionParam.PrimitiveType<'string'>;
-
-    readonly totalVerificationAttempts?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace blacklistSubject {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isBlacklisted to true and prevents further verification sessions from being created.
+     * Places an identity subject on the blacklist, setting the blacklisted flag and recording the blacklist timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: blacklistSubject.Params,
@@ -132,29 +164,33 @@ export namespace blacklistSubject {
 }
 
 /**
- * Sets isBlacklisted to true and prevents further verification sessions from being created.
+ * Places an identity subject on the blacklist, setting the blacklisted flag and recording the blacklist timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [blacklisted]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [blacklistedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} dateOfBirth
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} familyName
+ * @param {ActionParam.PrimitiveType<"string">} givenName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isBlacklisted]
- * @param {ActionParam.PrimitiveType<"string">} nationalityCode
- * @param {ActionParam.PrimitiveType<"timestamp">} registrationDate
- * @param {ActionParam.PrimitiveType<"string">} subjectName
- * @param {ActionParam.PrimitiveType<"integer">} [totalVerificationAttempts]
+ * @param {ActionParam.PrimitiveType<"string">} [nationalityCode]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface blacklistSubject extends ActionDefinition<blacklistSubject.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'blacklistSubject';
-    description: 'Sets isBlacklisted to true and prevents further verification sessions from being created.';
+    description: 'Places an identity subject on the blacklist, setting the blacklisted flag and recording the blacklist timestamp.';
     displayName: 'Blacklist Identity Subject';
     modifiedEntities: {
       IdentitySubject: {
